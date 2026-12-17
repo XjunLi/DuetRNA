@@ -1,0 +1,4 @@
+inference:
+  evalsuite:
+    use_invfold: false
+    prefer_generated_fasta: true

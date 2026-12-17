@@ -1,0 +1,2 @@
+id,model,checkpoint,sampler,seed,generated_dir,self_consistency
+duetrna_seed123,DuetRNA,final-step-00180000,duetrna_joint,123,${DUETRNA_EVAL_DATA_ROOT}/generated,${DUETRNA_EVAL_DATA_ROOT}/evaluation/invfold_False_generated_True/final_metrics_scrmsd_ranked_samples_dict.pt

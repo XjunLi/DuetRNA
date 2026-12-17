@@ -1,0 +1,32 @@
+# Copy this file and the two case tables, then set these roots:
+# DUETRNA_EVAL_DATA_ROOT, DUETRNA_EVAL_TOOLS_ROOT, DUETRNA_EVAL_OUTPUT_ROOT.
+
+[diversity]
+output_dir = "${DUETRNA_EVAL_OUTPUT_ROOT}/diversity"
+cases_file = "diversity_cases.example.csv"
+qtmclust_path = "${DUETRNA_EVAL_TOOLS_ROOT}/qTMclust"
+usalign_path = "${DUETRNA_EVAL_TOOLS_ROOT}/USalign"
+usalign_workers = 8
+usalign_generated_chunk_size = 32
+training_manifest = "${DUETRNA_EVAL_DATA_ROOT}/training/rnasolo_train_manifest.csv"
+tm_threshold = 0.45
+min_length = 40
+max_length = 150
+# qTMclust chain-termination and splitting flags (-ter 0 -split 0: whole PDB as one chain).
+qtmclust_ter = 0
+qtmclust_split = 0
+hash_inputs = false
+
+[structure_quality]
+output_dir = "${DUETRNA_EVAL_OUTPUT_ROOT}/structure_quality"
+cases_file = "structure_quality_cases.example.csv"
+rna_validate_command = "phenix.rna_validate"
+clashscore_command = "phenix.clashscore"
+version_command = "phenix.version"
+require_version_command = true
+workers = 4
+timeout_seconds = 300
+resume = true
+hash_inputs = false
+# Overlap tolerance (Angstrom) for RNA-FrameFlow's inter-residue heavy-atom VdW clash check.
+rnaff_vdw_tolerance_angstrom = 0.6

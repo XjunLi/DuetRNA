@@ -1,0 +1,2 @@
+id,model,checkpoint,sampler,seed,generated_dir
+duetrna_seed123,DuetRNA,final-step-00180000,duetrna_joint,123,${DUETRNA_EVAL_DATA_ROOT}/generated

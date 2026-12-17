@@ -1,0 +1,51 @@
+inference:
+  run_inference: true
+  seed: 123
+  ckpt_path: checkpoints/DuetRNA.ckpt
+  training_config_path: null
+  use_ema_weights: false
+  output_dir: outputs
+  name: duetrna
+  benchmark_preset: benchmark/protocols/duetrna_structure_first.yaml
+
+  evalsuite:
+    run_eval: true
+    seed: ${inference.seed}
+    use_invfold: true
+    prefer_generated_fasta: false
+    # Separate predictions and metrics for each generation and IF/GS protocol.
+    eval_save_dir: ${inference.output_dir}/${inference.name}/evaluation/invfold_${inference.evalsuite.use_invfold}_generated_${inference.evalsuite.prefer_generated_fasta}
+    paths:
+      training_data_dir: data/rnasolo/
+      training_metadata_path: metadata/rna_metadata.csv
+      training_manifest: null
+      split_dir: null
+      reference_split: train
+      usalign_path: external_tools/cpp/USalign
+      qtmclust_path: external_tools/cpp/qTMclust
+      tmscore_path: external_tools/cpp/TMscore
+    constants:
+      seqlen_range: [40, 150]
+      tm_thresh: 0.45
+      rmsd_thresh: 4.3
+
+  use_gpu: true
+  num_gpus: 1
+
+  interpolant:
+    min_t: ${oc.select:interpolant.min_t,0.01}
+    rots:
+      sample_schedule: ${oc.select:interpolant.rots.sample_schedule,exp}
+      exp_rate: ${oc.select:interpolant.rots.exp_rate,20}
+    sampling:
+      num_timesteps: ${oc.select:interpolant.sampling.num_timesteps,100}
+      terminal_glycosidic_projection: ${oc.select:interpolant.sampling.terminal_glycosidic_projection,none}
+    self_condition: ${oc.select:interpolant.self_condition,true}
+
+  samples:
+    samples_per_length: 50
+    min_length: 40
+    max_length: 150
+    length_step: 10
+    length_subset: null
+    overwrite: false
