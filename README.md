@@ -83,17 +83,12 @@ manifest is written to `data/rnasolo_processed/training.csv`.
 
 ## Training
 
-Training settings are in [config.yaml](duetrna/configs/config.yaml)
-(default budget: 180,000 optimizer steps). For two GPUs with two gradient
-accumulation steps:
+The [default configuration](duetrna/configs/config.yaml) trains on four GPUs
+for 180,000 optimizer steps and tracks an exponential moving average (EMA) of the weights.
 
 ```bash
-python -m duetrna.train \
-  data_cfg.csv_path=/path/to/rnasolo_processed/training.csv \
-  experiment.num_devices=2 \
-  experiment.trainer.accumulate_grad_batches=2 \
-  experiment.wandb.name=rnasolo_run1 \
-  experiment.wandb.mode=offline
+torchrun --standalone --nproc-per-node=4 -m duetrna.train \
+  experiment.wandb.name=rnasolo_run1
 ```
 
 Checkpoints and `config.yaml` are saved under `checkpoints/duetrna/rnasolo_run1/`,
@@ -119,8 +114,8 @@ python -m duetrna.inference \
 
 Each sample writes a PDB structure, FASTA sequence, and trajectory PDB under
 `generated/length80/length_80/`, with the run `config.yaml` and `samples.json`
-in `generated/length80/`. Add `inference.use_gpu=false` for CPU generation, or
-`inference.use_ema_weights=true` when sampling a checkpoint trained with EMA.
+in `generated/length80/`. Generation uses EMA weights by default. Set
+`inference.use_ema_weights=false` for raw weights or `inference.use_gpu=false` for CPU generation.
 See [inference.yaml](duetrna/configs/inference.yaml) for sampling options.
 
 ## Evaluation

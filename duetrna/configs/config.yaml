@@ -73,7 +73,7 @@ experiment:
   num_devices: 4
   warm_start: null
   ema:
-    enable: false
+    enable: true
     decay: 0.9999
     warmup_steps: 1000
   training:
@@ -128,7 +128,7 @@ experiment:
     check_val_every_n_epoch: 20
     num_sanity_val_steps: 0
     accumulate_grad_batches: 1
-    reload_dataloaders_every_n_epochs: 0
+    reload_dataloaders_every_n_epochs: 1
   checkpointer:
     dirpath: checkpoints/${experiment.wandb.project}/${experiment.wandb.name}/
     save_final_on_train_end: true

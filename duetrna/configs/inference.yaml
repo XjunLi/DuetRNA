@@ -3,7 +3,7 @@ inference:
   seed: 123
   ckpt_path: checkpoints/DuetRNA.ckpt
   training_config_path: null
-  use_ema_weights: false
+  use_ema_weights: true
   output_dir: outputs
   name: duetrna
   benchmark_preset: benchmark/protocols/duetrna_structure_first.yaml

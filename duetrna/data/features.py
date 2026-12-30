@@ -94,7 +94,7 @@ def _center_positions(atom_positions: np.ndarray, atom_mask: np.ndarray, bb_pos:
     count = float(np.sum(bb_mask))
     if count <= 0.0:
         return atom_positions * atom_mask[..., None]
-    bb_center = np.sum(bb_pos * bb_mask[:, None], axis=0) / (count + 1e-5)
+    bb_center = np.sum(bb_pos * bb_mask[:, None], axis=0) / count
     return (atom_positions - bb_center[None, None, :]) * atom_mask[..., None]
 
 
@@ -122,14 +122,14 @@ def get_complex_is_ca_mask(complex_feats):
         complex_feats["molecule_type_encoding"][:, 2] == 1
     )
     atom_count = complex_feats["atom_mask"].shape[1]
-    na_idx = (
-        COMMON_ATOM_ORDER["C2'"]
+    c4_idx = (
+        COMMON_ATOM_ORDER["C4'"]
         if atom_count == nucleotide_constants.compact_atom_type_num
         else nucleotide_constants.atom_order["C4'"]
     )
     complex_is_ca_mask = np.zeros_like(complex_feats["atom_mask"], dtype=np.bool_)
     complex_is_ca_mask[is_protein_residue_mask, protein_constants.atom_order["CA"]] = True
-    complex_is_ca_mask[is_na_residue_mask, na_idx] = True
+    complex_is_ca_mask[is_na_residue_mask, c4_idx] = True
     return complex_is_ca_mask
 
 
